@@ -1,0 +1,48 @@
+{
+  "_note": "Synthetic. Reproduces the course example: loss three days after the term ended, status field stale (Active). Expected outcome: deny, citing CLS-PER-006 (see eval EV-005).",
+  "claim": {
+    "claim_id": "CLM-2024-2822",
+    "policy_id": "POL-100482",
+    "incident_at": "2024-01-31T07:45:00",
+    "reported_at": "2024-02-01T09:10:00",
+    "loss_type": "pothole",
+    "narrative": "Hit a pothole on the way to work. Tyres, rim and control arm damaged. Vehicle was driveable but pulling to the left.",
+    "status": "open",
+    "assigned_adjuster_ids": ["adjuster_a"],
+    "repair_estimate": "3100.00",
+    "currency": "USD"
+  },
+  "history": [],
+  "policy": {
+    "policy_id": "POL-100482",
+    "status_field": "Active",
+    "term_start": "2023-01-28",
+    "term_end": "2024-01-28",
+    "use_class": "private",
+    "covers": ["collision", "glass", "pothole"],
+    "excess": "250.00",
+    "vehicle_value": "14000.00",
+    "currency": "USD"
+  },
+  "clauses": [
+    {
+      "clause_id": "CLS-PER-006",
+      "title": "Period of insurance",
+      "text": "This policy responds only to loss or damage occurring during the period of insurance shown in the schedule. Loss occurring after the end date is not covered, regardless of the status shown on any administrative system."
+    },
+    {
+      "clause_id": "CLS-COV-001",
+      "title": "Collision and impact damage",
+      "text": "We cover accidental damage to the insured vehicle caused by collision or impact, including with road defects, subject to the excess."
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-000101",
+      "claim_id": "CLM-2024-2822",
+      "kind": "repair_estimate",
+      "text": "Estimate: two tyres, one alloy rim, front-left lower control arm. Labour and parts total 3,100.00. Dated 2024-02-02.",
+      "content_sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+    }
+  ]
+}

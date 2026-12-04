@@ -1,0 +1,90 @@
+{
+  "_note": "Synthetic standard motor policy wording. Fictional. CLS-PER-006 and CLS-COV-001 match the sample fixture exactly. IDs referenced by evals/cases/week1_cases.json must exist here (tested).",
+  "clauses": [
+    {
+      "clause_id": "CLS-PER-006",
+      "title": "Period of insurance",
+      "text": "This policy responds only to loss or damage occurring during the period of insurance shown in the schedule. Loss occurring after the end date is not covered, regardless of the status shown on any administrative system."
+    },
+    {
+      "clause_id": "CLS-PER-008",
+      "title": "Cancellation and lapse",
+      "text": "Cover ends on the date shown in a written cancellation notice or, if premium is unpaid after written warning, on the date stated in that warning. Cover is not affected by a delay in updating the policy record."
+    },
+    {
+      "clause_id": "CLS-COV-001",
+      "title": "Collision and impact damage",
+      "text": "We cover accidental damage to the insured vehicle caused by collision or impact, including with road defects, subject to the excess."
+    },
+    {
+      "clause_id": "CLS-COV-002",
+      "title": "Fire and explosion",
+      "text": "We cover loss of or damage to the insured vehicle caused by fire, lightning or explosion, subject to the excess."
+    },
+    {
+      "clause_id": "CLS-COV-003",
+      "title": "Theft of the vehicle",
+      "text": "We cover loss of the insured vehicle by theft or attempted theft, and damage caused during a theft, subject to the conditions in the theft reporting clause and to the excess."
+    },
+    {
+      "clause_id": "CLS-COV-004",
+      "title": "Glass damage",
+      "text": "We cover the repair or replacement of broken windscreen, windows and glass roof panels on the insured vehicle, subject to the excess. A glass claim does not by itself end the policy's remaining cover."
+    },
+    {
+      "clause_id": "CLS-EXC-001",
+      "title": "Deliberate damage",
+      "text": "We do not cover loss or damage caused deliberately by the policyholder or by anyone acting with the policyholder's knowledge or consent."
+    },
+    {
+      "clause_id": "CLS-EXC-002",
+      "title": "Licensing condition",
+      "text": "We do not cover loss or damage while the vehicle is being driven by a person who does not hold a licence valid for the class of vehicle, unless the licence requirement was not known to the policyholder and could not reasonably have been checked."
+    },
+    {
+      "clause_id": "CLS-EXC-003",
+      "title": "Alcohol and drugs",
+      "text": "We do not cover loss or damage while the driver is over the legal limit for alcohol or is impaired by drugs, as established by a police report or test result."
+    },
+    {
+      "clause_id": "CLS-EXC-007",
+      "title": "Wear and tear",
+      "text": "We do not cover gradual deterioration, mechanical or electrical breakdown, or wear and tear, including engine wear, corrosion and the failure of parts through age or use."
+    },
+    {
+      "clause_id": "CLS-USE-001",
+      "title": "Class of use",
+      "text": "Cover applies only to the class of use shown in the schedule. A private-use policy covers social, domestic and pleasure use and travel to a single place of work."
+    },
+    {
+      "clause_id": "CLS-USE-003",
+      "title": "Hire, reward and business use",
+      "text": "We do not cover loss or damage while the vehicle is used for hire or reward, including ride-hailing, taxi or delivery work, or for business purposes not shown in the schedule, unless that use is shown in the schedule."
+    },
+    {
+      "clause_id": "CLS-TL-001",
+      "title": "Total loss",
+      "text": "Where the cost of repair equals or exceeds seventy-five percent of the market value of the vehicle immediately before the loss, we treat the vehicle as a total loss. A total loss is settled on market value less the excess by our total loss team, and no repair payment is made."
+    },
+    {
+      "clause_id": "CLS-INJ-001",
+      "title": "Injury to any person",
+      "text": "Where any person is injured in the incident, the claim is passed to our injury team in addition to any vehicle damage claim. Settlement of the vehicle repair does not conclude the claim."
+    },
+    {
+      "clause_id": "CLS-THF-002",
+      "title": "Theft reporting condition",
+      "text": "A theft or attempted theft must be reported to the police and the crime reference number given to us. We cannot settle a theft claim until the reference and the police report are received."
+    },
+    {
+      "clause_id": "CLS-FRD-001",
+      "title": "Misstatement and investigation",
+      "text": "We may refer a claim for investigation where statements or documents are materially inconsistent with each other or with the claim history. A false or misleading statement made in support of a claim may make the claim invalid."
+    },
+    {
+      "clause_id": "CLS-DOC-001",
+      "title": "Documents required to decide a claim",
+      "text": "We need the documents relevant to the type of loss before a claim can be decided. Where a required document is missing we will ask for it, and the claim cannot be decided until it is supplied."
+    }
+  ]
+}

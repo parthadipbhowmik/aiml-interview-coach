@@ -5,9 +5,11 @@ Status date: 2026-12-04. **Draft: fields marked TODO need the owner before submi
 
 ## 1. Capstone repository URL
 
-https://github.com/parthadipbhowmik/aiml-interview-coach
+Repository: https://github.com/parthadipbhowmik/aiml-interview-coach
 
-The capstone lives in the `ClaimSense/` folder of that repository. **Not yet pushed:** this URL is valid for the submission only once the work is committed and pushed there (see §4, blocker 4).
+Capstone folder, on the pushed branch: https://github.com/parthadipbhowmik/aiml-interview-coach/tree/claimsense-week1-2/ClaimSense
+
+The work is on the branch `claimsense-week1-2` and has not been merged into `main`, so the plain repository URL does not show `ClaimSense/` until the branch is merged. Use the branch link above for this checkpoint.
 
 ## 2. Declaration: Milestone 1 and Milestone 2
 
@@ -66,7 +68,7 @@ Annotate the screenshot so a reader knows what it shows. Never include the API k
 | 1 | **AWS account and resources not provisioned.** AWS CLI is not installed on the working machine. | M2 item 7 incomplete; no AWS screenshot | Participant: install the AWS CLI, create or choose the account, enable MFA and a budget alert (see aws-provisioning.md) |
 | 2 | **Node 20+ not installed** (required by the brief for the frontend). | Frontend work cannot start | Participant: install Node 20+ |
 | 3 | **OpenAI project can access only `gpt-4.1-mini` and `gpt-4o-mini`.** `gpt-4.1`, `gpt-5.x`, `o3` and `gpt-4o` return 403. | Model quality is limited. Fraud recall is 50% on the current model and may be partly a model-size limit | Participant: enable more models on the project, or use a project that has them |
-| 4 | **Repository not yet pushed.** The local `origin` still points at another account's repository (`uday-ik/aiml-interview-coach`). The participant's repository is `parthadipbhowmik/aiml-interview-coach`. | The submitted URL shows nothing until the work is committed and pushed | Participant: confirm the target repo, then commit and push `ClaimSense/` (never `.env` or `.venv`) |
+| 4 | **Resolved: pushed to a branch, not merged.** Pushed to `claimsense-week1-2` in `parthadipbhowmik/aiml-interview-coach` (`.env` and `.venv` excluded). The original working folder's `origin` still points at another account's repository, so the push was made from a separate clone. | `main` does not contain ClaimSense until the branch is merged | Participant: merge the branch into `main` if the plain repository URL is wanted |
 | 5 | **Package index credentials.** The default pip index rejected credentials. | Dependencies are installed from public PyPI via a venv-local `pip.conf`. CI will need the same setting | Resolved for local work; needs doing in CI |
 | 6 | **Open client questions:** the definitions of `flag` and `route` (D-005), vendor and client names, and the claims SLA. | Eval labels and SoW fields depend on them | Participant / course instructor |
 | 7 | **Eval gate fails.** Accuracy 80% vs 85%, fraud recall 50% vs 90%. | Not a Milestone 1-2 requirement, but it blocks the Milestone 3 gate | Next: grow the suite with a held-out slice, then improve |

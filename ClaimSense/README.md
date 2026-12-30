@@ -16,6 +16,6 @@ Then follow the [runbook](docs/runbook/runbook.md) to sign in. Tests: `pytest -q
 - `evals/cases`: evaluation cases (150, with a holdout split)
 - `src`: application code (deterministic spine, agents, data-access service)
 - `tests`: unit and integration tests
-- `infra`: CloudWatch dashboard and alarms (not yet applied)
+- `infra`: CloudWatch dashboard and alarms, EC2 deploy and teardown scripts
 - `web`: React frontend
 - `data/synthetic`: synthetic claims, policies, documents, policy clauses

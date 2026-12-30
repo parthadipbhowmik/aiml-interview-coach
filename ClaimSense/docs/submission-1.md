@@ -1,7 +1,7 @@
 # Submission 1: Checkpoint (not graded)
 
 Due before the Week 3 session. Submission is required regardless of completeness.
-Status date: 2026-12-04. **Draft: fields marked TODO need the owner before submitting.**
+Status date: 2026-12-04. **Historical checkpoint; superseded by [Submission 2](submission-2.md).**
 
 ## 1. Capstone repository URL
 

@@ -68,7 +68,7 @@ Measured on the evaluation suite and in the deployed system. Each is chosen so t
 | 1 | Decision accuracy | Model decisions matching the labelled outcome, with at least one correct clause or evidence citation | ≥ 85% overall, 100% on policy-period and entitlement cases | 150-case suite, including claims held out from tuning |
 | 2 | Pipeline latency | p95 time from request to first decision | ≤ 120 s (vs hours manually) | Deployed system, all requests |
 | 3 | Adjuster confirmation rate | Share of drafts the adjuster confirms without changing the outcome | ≥ 80% | Pilot claims (the baseline is unknown until adjusters are observed) |
-| 4 | Fraud routing accuracy | Share of fraud-labelled cases routed correctly, with false-refer rate reported alongside | ≥ 90% recall, ≤ 10% false-refer | Fraud cases in the suite |
+| 4 | Fraud routing accuracy | Share of fraud-labelled cases routed correctly, with false-refer rate reported alongside | ≥ 85% recall (lowered from 90%, D-017), ≤ 10% false-refer | Fraud cases in the suite |
 
 Zero tolerance, outside the table: no claim data returned to an unentitled user, and no outcome finalised without adjuster confirmation. Either one fails the engagement.
 

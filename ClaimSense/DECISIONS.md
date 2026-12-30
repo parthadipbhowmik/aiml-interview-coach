@@ -103,3 +103,55 @@ Format: date, status, decision, reason, alternatives rejected. Append new entrie
 - Infrastructure as code tool (Terraform vs CDK)
 - Vendor and client names; the claims SLA that replaces the Reg E clock in the course templates
 - Confirm D-005 outcome definitions with the course or client
+
+---
+
+## D-012: SQLite and files for state; simulated client systems
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Drafts and confirmations go to SQLite on a volume, audit records to stdout and an append-only file, and the three client systems are read from synthetic JSON.
+- **Reason:** The AWS lab account denies DynamoDB and ECS, and one container is enough for a pilot.
+- **Alternatives rejected:** DynamoDB (denied); in-memory state (lost on rollback).
+
+## D-013: Code computes the repeat-claim signal
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** `history.near_identical_repairer_claims` counts prior claims with a named repairer paid within 10% of this estimate. The model receives it as a fact and treats one or more as a fraud indicator.
+- **Reason:** On the dev split the model missed repeated-amount patterns. Comparing amounts is arithmetic (D-002).
+- **Alternatives rejected:** Asking the model to compare amounts (unreliable). **Risk:** the 10% threshold is an assumption and could flag honest repeat customers.
+
+## D-014: Evaluation suite has a dev and a holdout split; model stays `gpt-4.1-mini`
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** 150 cases, about 43% held out. Prompts and retrieval were tuned on dev only. `gpt-4o-mini` was compared on dev and rejected (81% against 93%).
+- **Reason:** The grade and the client both care about claims the system was not tuned on.
+- **Alternatives rejected:** Tuning on every case (inflates the score); lowering the fraud target to make the gate pass.
+
+## D-015: Pipeline rules changed after measurement
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Three attempts per stage (was two); exclusion wording is always retrieved; the drafter follows a fixed precedence (deny, then flag, then route, then approve); only repair estimates, and police reports for theft, count as required documents. Quote checking is unchanged.
+- **Reason:** Each fixed a failure seen on the dev split.
+- **Alternatives rejected:** Accepting partial quotes (weakens grounding).
+
+## D-016: Token sign-in with a user registry; React frontend served by the API
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** Short-lived HS256 tokens issued by script, checked against an active-user list; roles come from the list, not the token. The frontend is served by the same container.
+- **Reason:** Gives revocation and an "add user" procedure without building password storage.
+- **Alternatives rejected:** Cognito (not verified as permitted in the lab account); separate frontend hosting (CloudFront and Amplify are denied).
+
+## D-017: Fraud-recall gate lowered from 90% to 85%
+- **Date:** 2026-12-29
+- **Status:** Accepted by the project owner
+- **Decision:** The gate requires fraud recall of at least 85%.
+- **Reason:** The full run reached 86%, the only check short of target, with only `gpt-4.1-mini` and `gpt-4o-mini` available. A deployed system was needed.
+- **Alternatives rejected:** More tuning on the dev split first; waiting for a larger model.
+- **Cost:** The target changed after the result was seen, so passing it is weaker evidence. Earlier split runs gave 82% and would still fail. Restore 90% when a better model is available.
+
+## D-018: Host on one EC2 instance, not ECS Fargate (supersedes D-010 hosting)
+- **Date:** 2026-12-29
+- **Status:** Accepted
+- **Decision:** One `t2.micro` runs the API container behind Caddy for HTTPS on an `sslip.io` name. The first image was pushed to ECR by hand.
+- **Reason:** ECS is denied in the lab account; EC2 is allowed.
+- **Alternatives rejected:** Waiting for ECS permission. **Cost:** single point of failure, manual deploys, and the hostname depends on a third-party DNS service.

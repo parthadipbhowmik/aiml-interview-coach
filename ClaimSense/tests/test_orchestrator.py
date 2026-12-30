@@ -295,7 +295,7 @@ def test_every_field_label_shown_to_the_model_is_citable(sample, index):
     from claimsense.grounding import DOSSIER_FACTS
 
     text = render_dossier(dossier_from(sample))
-    shown = set(re.findall(r"^((?:period|money|policy|claim)\.[a-z_]+):", text, re.M))
+    shown = set(re.findall(r"^((?:period|money|policy|claim|history)\.[a-z_]+):", text, re.M))
     assert shown, "expected dotted field labels in the prompt"
     assert shown <= DOSSIER_FACTS, f"shown but not citable: {sorted(shown - DOSSIER_FACTS)}"
     # and every name we allow to be cited is actually shown (so the model is not guessing)

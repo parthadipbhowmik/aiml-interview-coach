@@ -1,0 +1,6 @@
+{
+  "adjuster_a": {"roles": ["adjuster"], "active": true},
+  "adjuster_b": {"roles": ["adjuster"], "active": true},
+  "adjuster_c": {"roles": ["adjuster"], "active": true},
+  "admin_a": {"roles": ["admin"], "active": true}
+}

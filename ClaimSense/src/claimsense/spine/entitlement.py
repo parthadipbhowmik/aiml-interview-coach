@@ -70,6 +70,19 @@ class EntitlementGate:
         self._audit = audit
         self._now = now
 
+    def record(self, caller: Caller | None, action: str, resource: str, allowed: bool,
+               request_id: str | None = None) -> None:
+        """Audit a call that is not about one claim (for example listing your claims)."""
+        try:
+            self._audit.write(AuditRecord(
+                audit_id=str(uuid4()), occurred_at=self._now(),
+                user_id=caller.user_id if caller else "anonymous",
+                action=action,  # type: ignore[arg-type]
+                resource=resource, decision="allow" if allowed else "deny",
+                reason="allowed" if allowed else "not permitted", request_id=request_id))
+        except Exception as exc:
+            raise AuditUnavailable("audit record could not be written") from exc
+
     def check(
         self,
         caller: Caller | None,

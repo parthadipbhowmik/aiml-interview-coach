@@ -1,0 +1,6 @@
+2026-12-30T03:28:34Z baseline: healthy stack
+2026-12-30T03:29:12Z baseline report: calls 3  decisions 3  error rate 0%  p95 decision latency 13.6s  fallback rate 0% OK 
+2026-12-30T03:29:12Z REGRESSION deployed: CLAIMSENSE_MODEL=no-such-model
+2026-12-30T03:29:37Z DETECTED after 25s: calls 3  decisions 3  error rate 0%  p95 decision latency 10.9s  fallback rate 100% ALARM: fallback-rate 
+2026-12-30T03:29:37Z ROLLBACK: redeploy the previous configuration
+2026-12-30T03:30:13Z RECOVERY VERIFIED after 61s from deploy: calls 3  decisions 3  error rate 0%  p95 decision latency 14.0s  fallback rate 0% OK 

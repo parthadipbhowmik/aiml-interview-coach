@@ -1,0 +1,46 @@
+name: claimsense-ci
+on:
+  push:
+    paths: ["ClaimSense/**", ".github/workflows/claimsense-ci.yml"]
+    tags: ["final"]
+  pull_request:
+    paths: ["ClaimSense/**", ".github/workflows/claimsense-ci.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: ClaimSense}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Eval gate (real model required; failure stops the pipeline)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CLAIMSENSE_MODEL: gpt-4.1-mini
+        run: python scripts/run_evals.py --concurrency 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: eval-report, path: ClaimSense/evals/reports}
+  build-and-push:
+    needs: test-and-gate   # runs only if tests AND the eval gate passed
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: ClaimSense}}
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: us-east-1
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t claimsense:${{ github.sha }} .
+      - name: Push to ECR (main and final only, when AWS credentials are configured)
+        if: (github.ref == 'refs/heads/main' || github.ref == 'refs/tags/final') && env.AWS_ACCESS_KEY_ID != ''
+        run: |
+          REGISTRY=$(aws sts get-caller-identity --query Account --output text).dkr.ecr.us-east-1.amazonaws.com
+          aws ecr get-login-password | docker login -u AWS --password-stdin "$REGISTRY"
+          docker tag claimsense:${{ github.sha }} "$REGISTRY/claimsense-api:${{ github.sha }}"
+          docker push "$REGISTRY/claimsense-api:${{ github.sha }}"

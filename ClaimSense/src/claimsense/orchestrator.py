@@ -51,7 +51,7 @@ O = TypeVar("O", bound=BaseModel)
 
 @dataclass(frozen=True)
 class PipelineConfig:
-    max_attempts: int = 2  # one try plus one retry
+    max_attempts: int = 3  # one try plus two retries
     strict_quotes: bool = True  # quoted text must appear in the cited source
     retrieve_top_k: int = 5
 
@@ -98,9 +98,9 @@ def _retrieve(index: ClauseIndex, d: Dossier, reader: ReaderOutput, k: int) -> t
     """Deterministic retrieval. One query from the file, one fixed query so the
     period clauses are always considered. De-duplicated, order preserved."""
     file_query = f"{d.claim.loss_type.value} {d.claim.narrative} {' '.join(reader.facts)}"
-    fixed_query = "period of insurance cancellation lapse exclusions class of use"
+    fixed_query = "period of insurance cancellation lapse exclusions class of use wear deliberate licence alcohol"
     seen: dict[str, ClauseHit] = {}
-    for hit in index.search(file_query, k) + index.search(fixed_query, 3):
+    for hit in index.search(file_query, k) + index.search(fixed_query, 7):
         seen.setdefault(hit.clause_id, hit)
     return tuple(seen.values())
 

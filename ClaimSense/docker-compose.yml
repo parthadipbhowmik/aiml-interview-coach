@@ -1,0 +1,12 @@
+# Single command:  docker compose up --build
+# Needs .env with OPENAI_API_KEY and CLAIMSENSE_JWT_SECRET (32+ characters).
+services:
+  api:
+    build: .
+    image: claimsense:${CLAIMSENSE_TAG:-local}
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["state:/app/state"]
+    restart: unless-stopped
+volumes:
+  state:

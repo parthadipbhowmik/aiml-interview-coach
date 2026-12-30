@@ -1,0 +1,10 @@
+.venv
+.env
+__pycache__
+evals/reports
+.git
+.local-ca.pem
+docker-compose.override.yml
+state/
+web/dist/
+*.egg-info/

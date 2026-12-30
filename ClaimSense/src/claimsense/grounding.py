@@ -20,6 +20,7 @@ from claimsense.contracts import Citation, ClauseHit, Dossier, Outcome
 # Dossier fields an agent may cite as facts. Values are fixed by code.
 DOSSIER_FACTS = frozenset(
     {
+        "history.near_identical_repairer_claims",
         "period.within_term",
         "period.days_outside_term",
         "period.loss_date",

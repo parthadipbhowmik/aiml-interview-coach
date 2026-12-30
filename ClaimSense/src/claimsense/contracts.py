@@ -424,6 +424,7 @@ class AuditRecord(Strict):
         "search_clauses",
         "save_draft",
         "confirm_decision",
+        "list_claims",
         "unknown_action",  # an unrecognised action is still audited; the name goes in `reason`
     ]
     resource: str  # e.g. "claim:CLM-2024-2822"

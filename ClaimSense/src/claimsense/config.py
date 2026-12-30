@@ -11,6 +11,8 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from claimsense.paths import app_root
+
 _PLACEHOLDERS = {"", "REPLACE_ME", "sk-your-key-here"}
 
 
@@ -21,7 +23,7 @@ class ConfigError(RuntimeError):
 def load_dotenv(path: Path | None = None) -> None:
     """Load KEY=VALUE lines into os.environ without overriding values that are
     already set (so real environment and CI secrets always win)."""
-    path = path or Path(__file__).resolve().parents[2] / ".env"
+    path = path or app_root() / ".env"
     if not path.is_file():
         return
     for raw in path.read_text().splitlines():

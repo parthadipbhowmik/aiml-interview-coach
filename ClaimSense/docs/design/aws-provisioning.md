@@ -44,3 +44,20 @@ Annotate every screenshot so a reader knows what it shows. Store in `docs/eviden
 ## 4. Cost control
 
 Fargate and an ALB cost money while running. Scale the service to zero or tear it down when not in use, and keep the Terraform/CDK so it rebuilds. Check the budget alert is active before the first deploy.
+
+## Provisioned (2026-12-11)
+
+Account 847844257845, region us-east-1, IAM user `ik_projectup_earaug_26cohort_g20` (course lab account).
+
+| Resource | Name |
+|----------|------|
+| ECR repository (scan on push) | `claimsense-api` |
+| S3 bucket (public access blocked) | `claimsense-docs-847844257845` |
+| CloudWatch log group (30-day retention) | `/claimsense/api` |
+| Secrets Manager | `claimsense/openai-api-key`, `claimsense/jwt-signing-key` (placeholder values, to be set) |
+
+Denied in this account: ECS and DynamoDB. The audit table and the Fargate service need a different design or a permission request (see risk register).
+
+## Deployed (2026-12-29)
+
+EC2 `t2.micro` `i-0fbd395a51643c2e6`, elastic IP, security group `claimsense-web` (80 and 443), IAM role `claimsense-ec2`, CloudWatch dashboard and alarms. URL: https://100-63-35-235.sslip.io. ECS is still denied, so D-010's Fargate design was replaced by EC2. Remove with `infra/teardown_ec2.sh`.

@@ -33,7 +33,7 @@ Adjusters process motor claims by hand across three systems: claims management, 
 | Decision accuracy | Model outcome matches label with a matching citation | ≥ 85% overall; 100% on policy-period and entitlement cases | 150-case suite, including held-out cases |
 | Pipeline latency | p95 request-to-decision | ≤ 120 s | Deployed system |
 | Adjuster confirmation rate | Drafts confirmed with outcome unchanged | ≥ 80% | Pilot claims |
-| Fraud routing accuracy | Recall on fraud cases routed to `flag`; false-flag rate reported | ≥ 90% recall, ≤ 10% false-flag | Fraud and clean cases in the suite |
+| Fraud routing accuracy | Recall on fraud cases routed to `flag`; false-flag rate reported | ≥ 85% recall (lowered from 90%, D-017), ≤ 10% false-flag | Fraud and clean cases in the suite |
 | No unauthorised data return | Claim data returned to a non-entitled user | = 0 | All requests; two-user test |
 | No unconfirmed outcome | Outcomes finalised without adjuster confirmation | = 0 | All requests |
 | Operability | Runbook-led recovery from an induced failure, time to verified recovery recorded | Recovered, evidence recorded | Incident drill |

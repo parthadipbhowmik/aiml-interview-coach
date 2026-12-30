@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 node_modules/
 .DS_Store
+.local-ca.pem
+docker-compose.override.yml
+state/
+web/dist/
+*.egg-info/

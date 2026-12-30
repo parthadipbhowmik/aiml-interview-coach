@@ -36,6 +36,7 @@ def _git_sha() -> str:
 async def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", help="comma-separated case ids")
+    ap.add_argument("--split", choices=["dev", "holdout"], help="run one split only")
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--runs", type=int, default=3,
                     help="runs per case; a case passes on a strict majority (default 3)")
@@ -57,6 +58,8 @@ async def main() -> int:
             print("no matching case ids")
             return 2
 
+    if args.split:
+        cases = [c for c in cases if c.split == args.split]
     started = datetime.now(UTC)
     results, _ = await run_suite(cases, assignments, ClauseIndex(load_clauses()), SdkRunner(settings),
                                  concurrency=args.concurrency, require_model=not args.allow_fallback,
@@ -85,7 +88,7 @@ async def main() -> int:
     write_report(report, results, summary, {
         "started": started.isoformat(), "model": settings.model, "commit": _git_sha(),
         "require_model": not args.allow_fallback, "case_count": len(cases),
-        "runs_per_case": args.runs})
+        "runs_per_case": args.runs, "split": args.split or "all"})
     print(f"report: {report.relative_to(ROOT)}")
     return 0 if summary["gate_passed"] else 1
 

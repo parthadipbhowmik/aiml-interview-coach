@@ -17,6 +17,7 @@ from collections import Counter
 from collections.abc import Iterable
 from pathlib import Path
 
+from claimsense.paths import app_root
 from claimsense.contracts import (
     Citation,
     ClauseHit,
@@ -25,7 +26,7 @@ from claimsense.contracts import (
     PolicyClause,
 )
 
-DEFAULT_CORPUS = Path(__file__).resolve().parents[2] / "data/synthetic/clauses.json"
+DEFAULT_CORPUS = app_root() / "data/synthetic/clauses.json"
 
 _STOPWORDS = frozenset(
     "a an and are as at be by for from in is it of on or that the this to was we with "

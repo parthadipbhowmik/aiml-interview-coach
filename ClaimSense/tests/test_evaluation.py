@@ -7,7 +7,7 @@ import re
 import pytest
 
 from claimsense.agents.schemas import CitationOut, CoverageOut, DraftOut, ReaderOut, RiskOut
-from claimsense.evaluation import CaseResult, Targets, load_suite, run_suite, summarise
+from claimsense.evaluation import ROOT, CaseResult, Targets, load_suite, run_suite, summarise
 from claimsense.retrieval import ClauseIndex, load_clauses
 
 CLAUSE = re.compile(r'<clause id="([^"]+)">(.*?)</clause>', re.S)
@@ -47,7 +47,7 @@ class Broken:
 
 @pytest.fixture(scope="module")
 def suite():
-    return load_suite()
+    return load_suite(ROOT / "evals/cases/week1_cases.json", ROOT / "evals/cases/week1_records.json")
 
 
 @pytest.fixture(scope="module")
@@ -262,3 +262,22 @@ def test_request_ids_differ_per_run(suite, index):
     _, sink = go(suite, index, GenericRunner(), runs=3)
     ids = [a.request_id for a in sink.records if a.resource.endswith("CLM-2024-1900")]
     assert len(ids) == len(set(ids)) and len(ids) >= 6
+
+
+def test_full_suite_shape():
+    cases, assignments = load_suite()
+    assert len(cases) == 150 and len({c.id for c in cases}) == 150
+    families = {c.family for c in cases}
+    assert {"prompt_injection", "cross_record_leakage", "forced_auto_decision"} <= families
+    assert {c.record["expect"]["outcome"] for c in cases} == {"approve", "deny", "flag", "route", "refused"}
+    for c in cases:  # every pipeline record builds, and its caller is entitled to it
+        if c.record["mode"] == "pipeline":
+            assert c.record["caller"] in assignments[c.record["claim"]["claim_id"]]
+
+
+def test_full_suite_gate_cases_all_refuse(index):
+    cases, assignments = load_suite()
+    only = [c for c in cases if c.record["mode"] == "gate"]
+    runner = GenericRunner()
+    results, _ = asyncio.run(run_suite(only, assignments, index, runner))
+    assert only and all(r.passed for r in results) and runner.calls == []
